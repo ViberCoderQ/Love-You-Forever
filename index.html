@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love You Foreverr</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="app-header">
+  <h1>💌 Love You Foreverr</h1>
+  <div id="auth-signed-in" class="hidden">
+    <select id="child-switcher"></select>
+    <button id="edit-child-btn" class="ghost-btn">Edit</button>
+    <button id="add-child-btn" class="ghost-btn">+ Child</button>
+    <nav id="view-nav">
+      <button data-view="timeline" class="active">Timeline</button>
+      <button data-view="gallery">Gallery</button>
+      <button data-view="slideshow">Birthday Slideshow</button>
+    </nav>
+    <button id="open-backup-btn" class="ghost-btn">Backup</button>
+    <button id="auth-signout-btn" class="ghost-btn">Sign Out</button>
+  </div>
+</header>
+
+<div id="auth-signed-out" class="auth-box">
+  <h2>Sign in to your family account</h2>
+  <p class="hint">Everyone in the family uses the same email &amp; password.</p>
+  <input id="auth-email" type="email" placeholder="Email">
+  <input id="auth-password" type="password" placeholder="Password">
+  <div class="auth-actions">
+    <button id="auth-signin-btn">Sign In</button>
+    <button id="auth-signup-btn" class="ghost-btn">Sign Up</button>
+  </div>
+  <p id="auth-error" class="error hidden"></p>
+</div>
+
+<main id="app-main" class="hidden">
+
+  <section id="view-timeline">
+    <div class="view-controls">
+      <button id="new-note-btn">+ New Note</button>
+      <div id="sort-toggle" class="toggle-group">
+        <button data-sort="chrono" class="active">Chronological</button>
+        <button data-sort="category">By Category</button>
+      </div>
+    </div>
+    <div id="timeline-list"></div>
+  </section>
+
+  <section id="view-gallery" class="hidden">
+    <div class="view-controls">
+      <input type="file" id="gallery-upload-file" accept="image/*,video/*">
+      <input type="date" id="gallery-upload-date" title="Date taken">
+      <button id="gallery-upload-btn">Add to Gallery</button>
+    </div>
+    <div id="gallery-groups"></div>
+  </section>
+
+  <section id="view-slideshow" class="hidden">
+    <div id="slideshow-setup" class="view-controls">
+      <label>Birthday year
+        <select id="slideshow-year-select"></select>
+      </label>
+      <label>Music
+        <select id="slideshow-track-select"><option value="">No music</option></select>
+      </label>
+      <input type="file" id="slideshow-track-file" accept="audio/*">
+      <button id="slideshow-upload-track-btn" class="ghost-btn">Add Music</button>
+      <button id="slideshow-start-btn">▶ Start Slideshow</button>
+    </div>
+    <div id="slideshow-player" class="hidden">
+      <div id="slideshow-stage"></div>
+      <audio id="slideshow-audio"></audio>
+      <button id="slideshow-exit-btn">✕ Exit</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Note editor modal -->
+<div id="note-editor-modal" class="modal hidden">
+  <div class="modal-box">
+    <h2 id="note-editor-title">New Note</h2>
+    <input id="note-title-input" placeholder="Title (optional)">
+    <div class="field-row">
+      <label>Category
+        <select id="note-category-select"></select>
+      </label>
+      <label>Opens on <small>(leave blank to show right away)</small>
+        <input type="date" id="note-unlock-date">
+      </label>
+    </div>
+    <input id="note-author-input" placeholder="Signed, (optional)">
+
+    <div id="note-blocks"></div>
+    <div class="block-toolbar">
+      <button id="add-text-block-btn" class="ghost-btn">+ Text</button>
+      <button id="add-photo-block-btn" class="ghost-btn">+ Photo</button>
+      <button id="add-video-block-btn" class="ghost-btn">+ Video</button>
+      <button id="add-gif-block-btn" class="ghost-btn">+ GIF</button>
+    </div>
+
+    <p id="note-editor-error" class="error"></p>
+    <div class="modal-actions">
+      <button id="note-editor-cancel-btn" class="ghost-btn">Cancel</button>
+      <button id="note-editor-save-btn">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- Child editor modal -->
+<div id="child-editor-modal" class="modal hidden">
+  <div class="modal-box">
+    <h2 id="child-editor-title">Add a Child</h2>
+    <input type="hidden" id="child-id">
+    <input id="child-name" placeholder="Name">
+    <label>Birthdate <input type="date" id="child-birthdate"></label>
+    <label>Photo <input type="file" id="child-avatar-file" accept="image/*"></label>
+    <p id="child-editor-error" class="error"></p>
+    <div class="modal-actions">
+      <button id="child-editor-cancel-btn" class="ghost-btn">Cancel</button>
+      <button id="child-editor-save-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backup & Restore modal -->
+<div id="backup-modal" class="modal hidden">
+  <div class="modal-box">
+    <h2>Backup &amp; Restore</h2>
+    <p class="hint">Downloads everything -- every child, note, photo, video, and song -- into one file you keep yourself (an external drive, Google Drive, Dropbox, etc). If this app, Supabase, or Netlify ever disappear, point a fresh copy of this app at a new Supabase project, sign in, and use Restore here to bring everything back.</p>
+    <p id="backup-last">Last backup: --</p>
+    <button id="backup-export-btn">⬇ Export Backup</button>
+    <hr>
+    <label>Restore from a backup file
+      <input type="file" id="backup-restore-file" accept=".zip">
+    </label>
+    <button id="backup-restore-btn" class="ghost-btn">⬆ Restore from Backup</button>
+    <p id="backup-progress" class="hint"></p>
+    <p id="backup-error" class="error"></p>
+    <div class="modal-actions">
+      <button id="backup-close-btn" class="ghost-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/children.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/slideshow.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/app.js"></script>
+<script>
+  NOTE_CATEGORIES.forEach((c) => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    document.getElementById('note-category-select').appendChild(opt);
+  });
+</script>
+</body>
+</html>
